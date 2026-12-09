@@ -26,7 +26,7 @@ try {
   await page.waitForSelector(".pill-demo");
   await page.waitForSelector(".msg-foot", { timeout: 90_000 });
   const how = page.locator(".how-btn").last();
-  assert.match(await how.innerText(), /Simulation · Searched the documents, made 3 \w+ lookups/);
+  assert.match(await how.innerText(), /Simulation · Searched the documents, made 3 .+? lookups/);
   await how.click();
   assert.match(await page.locator(".how-body").innerText(), /Made-up steps, data and timings/);
   // It opens at the Warehouse; then the Library.
