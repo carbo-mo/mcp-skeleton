@@ -1,0 +1,31 @@
+{
+  "name": "mcp-skeleton",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "servers/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -b",
+    "inspect": "npm run build && npx @modelcontextprotocol/inspector node --env-file-if-exists=.env servers/example/dist/index.js",
+    "dev:chat": "npm run dev -w @mcp-skeleton/chat",
+    "build:chat": "npm run build -w @mcp-skeleton/chat",
+    "start:chat": "npm run start -w @mcp-skeleton/chat",
+    "start:example:http": "npm run start:http -w @mcp-skeleton/example"
+  },
+  "engines": {
+    "node": ">=22.9"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3",
+    "vitest": "^4.0.0"
+  }
+}

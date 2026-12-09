@@ -1,0 +1,15 @@
+# Qdrant for document search: loopback only, REST only, API key from QDRANT__SERVICE__API_KEY, no telemetry.
+# Paths come from QDRANT__STORAGE__STORAGE_PATH / QDRANT__STORAGE__SNAPSHOTS_PATH (local disk, never /home on App Service).
+log_level: WARN
+telemetry_disabled: true
+service:
+  host: 127.0.0.1
+  http_port: 6333
+  grpc_port: null
+  enable_cors: false
+storage:
+  on_disk_payload: true
+  wal:
+    wal_capacity_mb: 16
+  performance:
+    max_search_threads: 0

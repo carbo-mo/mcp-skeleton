@@ -1,0 +1,38 @@
+{
+  "name": "@mcp-skeleton/chat",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 3001",
+    "build": "next build",
+    "start": "next start -p 3001 -H 127.0.0.1",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0"
+  },
+  "dependencies": {
+    "@mcp-skeleton/rag": "0.1.0",
+    "@fontsource/barlow": "^5.3.0",
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "@kenjiuno/msgreader": "^1.29.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@react-three/fiber": "^9.8.2",
+    "exceljs": "^4.4.0",
+    "mammoth": "^1.13.0",
+    "next": "^16.4.6",
+    "openai": "^7.65.0",
+    "postal-mime": "^4.2.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "three": "^0.187.0",
+    "unpdf": "^2.2.3",
+    "zod": "^4.6.7"
+  }
+}
