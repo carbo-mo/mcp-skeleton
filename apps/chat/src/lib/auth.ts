@@ -1,4 +1,41 @@
 // Shared-password sessions. Web Crypto only, so this works in proxy.ts and route handlers alike.
+// Sign-in is ON when APP_PASSWORD is set. Without it the app is open, for trying it out on your own machine:
+// proxy.ts then only answers requests addressed to localhost, and deploy/appservice/startup.sh refuses to start.
+
+/** Whether people must sign in (APP_PASSWORD is set). */
+export function authEnabled(env: Record<string, string | undefined> = process.env): boolean {
+  return !!env.APP_PASSWORD;
+}
+
+/** Sign-in off is for local use only: the request must be addressed to this machine. */
+export function isLoopbackHost(host: string | null | undefined): boolean {
+  return /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(host ?? "");
+}
+
+type Req = { method?: string; headers: { get(name: string): string | null } };
+
+/**
+ * With sign-in off, who may use the app: only a browser on this machine, on this app's own pages.
+ * - Host must be localhost (stops DNS rebinding). The servers bind to 127.0.0.1, so the network can't forge it.
+ * - The client is this machine: a tunnel or reverse proxy in front reports the real (remote) client.
+ * - Changes (anything but GET/HEAD) must come from this app's own pages: no cookie protects open mode,
+ *   so this stops other websites from posting to it.
+ */
+export function openModeAllows(req: Req): boolean {
+  const h = req.headers;
+  if (!isLoopbackHost(h.get("host"))) return false;
+  // Next.js fills x-forwarded-for from the socket when it is absent; a proxy or tunnel puts the real client there.
+  const client = h.get("x-forwarded-for");
+  if (client !== null && !/^(127\.\d+\.\d+\.\d+|::1|::ffff:127\.\d+\.\d+\.\d+)$/.test(client.trim())) return false;
+  const fwdHost = h.get("x-forwarded-host");
+  if ((fwdHost !== null && fwdHost.toLowerCase() !== h.get("host")!.toLowerCase()) || h.get("forwarded")) return false;
+  const method = (req.method ?? "GET").toUpperCase();
+  if (method === "GET" || method === "HEAD") return true;
+  const site = h.get("sec-fetch-site");
+  if (site) return site === "same-origin" || site === "none";
+  const origin = h.get("origin");
+  return !!origin && origin.replace(/^https?:\/\//i, "").toLowerCase() === h.get("host")!.toLowerCase();
+}
 
 export const SESSION_COOKIE = "app_session";
 export const SESSION_TTL_SECONDS = 12 * 60 * 60;
@@ -59,7 +96,8 @@ export async function checkPassword(input: string): Promise<boolean> {
 }
 
 /** For route handlers: defence in depth on top of proxy.ts. */
-export async function isAuthenticated(req: { cookies: { get(name: string): { value: string } | undefined } }) {
+export async function isAuthenticated(req: Req & { cookies: { get(name: string): { value: string } | undefined } }) {
+  if (!authEnabled()) return openModeAllows(req);
   try {
     return await verifySessionToken(req.cookies.get(SESSION_COOKIE)?.value);
   } catch {

@@ -80,3 +80,38 @@ describe("ChatStore", () => {
     expect(titleFrom("x".repeat(100))).toHaveLength(58);
   });
 });
+
+describe("sign-in off (no APP_PASSWORD)", () => {
+  it("is open to this machine only", async () => {
+    const { authEnabled, isAuthenticated, isLoopbackHost } = await import("@/lib/auth");
+    const saved = process.env.APP_PASSWORD;
+    delete process.env.APP_PASSWORD;
+    try {
+      expect(authEnabled()).toBe(false);
+      for (const h of ["localhost:3001", "127.0.0.1:3001", "[::1]:3001", "localhost"]) expect(isLoopbackHost(h), h).toBe(true);
+      for (const h of ["example.com", "localhost.evil.com", "10.0.0.5:3001", "", null]) expect(isLoopbackHost(h), String(h)).toBe(false);
+      const req = (method: string, headers: Record<string, string>) => ({ method, cookies: { get: () => undefined }, headers: { get: (n: string) => headers[n] ?? null } });
+      const local = { host: "127.0.0.1:3001" };
+      expect(await isAuthenticated(req("GET", local))).toBe(true);
+      expect(await isAuthenticated(req("GET", { host: "chat.example.com" }))).toBe(false);
+      // Behind a tunnel or proxy, even one that rewrites Host to localhost.
+      expect(await isAuthenticated(req("GET", { ...local, "x-forwarded-for": "203.0.113.9" }))).toBe(false);
+      expect(await isAuthenticated(req("GET", { ...local, "x-forwarded-for": "203.0.113.9, 127.0.0.1" }))).toBe(false);
+      expect(await isAuthenticated(req("GET", { ...local, "x-forwarded-for": "::ffff:127.0.0.1", "x-forwarded-host": "127.0.0.1:3001" }))).toBe(true);
+      expect(await isAuthenticated(req("GET", { ...local, "x-forwarded-host": "chat.example.com" }))).toBe(false);
+      // Changes only from the app's own pages: other websites can't post to it.
+      expect(await isAuthenticated(req("POST", { ...local, "sec-fetch-site": "same-origin" }))).toBe(true);
+      expect(await isAuthenticated(req("POST", { ...local, "sec-fetch-site": "cross-site" }))).toBe(false);
+      expect(await isAuthenticated(req("POST", { ...local, origin: "http://127.0.0.1:3001" }))).toBe(true);
+      expect(await isAuthenticated(req("POST", { ...local, origin: "https://evil.example" }))).toBe(false);
+      expect(await isAuthenticated(req("POST", local))).toBe(false);
+    } finally {
+      if (saved !== undefined) process.env.APP_PASSWORD = saved;
+    }
+  });
+
+  it("is on as soon as APP_PASSWORD is set", async () => {
+    const { authEnabled } = await import("@/lib/auth");
+    expect(authEnabled({ APP_PASSWORD: "correct-horse" })).toBe(true);
+  });
+});

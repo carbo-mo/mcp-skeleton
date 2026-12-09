@@ -13,12 +13,12 @@ const POSES: Record<RobotState, Pose> = {
   listening: { turn: -0.65, lean: 0.22, tilt: 0.16, left: 0.1, right: 0.1, glow: "#6aa5f5", lift: -0.05 },
   thinking: { turn: -0.1, lean: 0.1, tilt: -0.1, left: 0.55, right: 0.35, glow: "#8fc7ff", lift: 0.05 },
   retrieving: { turn: 0.2, lean: -0.12, tilt: 0.08, left: 0.8, right: 0.8, glow: "#8fc7ff", lift: 0.1 },
-  calling_tool: { turn: 0.1, lean: -0.06, tilt: 0, left: 0, right: 1.6, glow: "#e9b020", lift: 0.08 },
+  calling_tool: { turn: 0.1, lean: -0.06, tilt: 0, left: 0, right: 1.6, glow: "#6366f1", lift: 0.08 },
   streaming: { turn: -0.45, lean: 0.06, tilt: 0.04, left: 0.35, right: 0.2, glow: "#6aa5f5", lift: 0 },
   success: { turn: -0.3, lean: -0.1, tilt: 0.1, left: 1.75, right: 1.75, glow: "#ffd057", lift: 0.25 },
   error: { turn: -0.25, lean: 0.2, tilt: -0.16, left: -0.2, right: -0.2, glow: "#e8682f", lift: -0.12 },
-  guiding: { turn: -0.1, lean: 0.08, tilt: 0.05, left: 0.4, right: 0.7, glow: "#e9b020", lift: 0.05 },
-  needs_input: { turn: -0.75, lean: 0.1, tilt: 0.1, left: 0.2, right: 0.9, glow: "#e9b020", lift: 0.05 },
+  guiding: { turn: -0.1, lean: 0.08, tilt: 0.05, left: 0.4, right: 0.7, glow: "#6366f1", lift: 0.05 },
+  needs_input: { turn: -0.75, lean: 0.1, tilt: 0.1, left: 0.2, right: 0.9, glow: "#6366f1", lift: 0.05 },
 };
 
 export default function Robot3D({ state, still, serious = false }: { state: RobotState; still: boolean; serious?: boolean }) {
@@ -43,7 +43,7 @@ export default function Robot3D({ state, still, serious = false }: { state: Robo
     shell: new THREE.MeshStandardMaterial({ color: "#f3f6fa", roughness: 0.35, metalness: 0.1 }),
     dark: new THREE.MeshStandardMaterial({ color: "#22354a", roughness: 0.5, metalness: 0.4 }),
     visor: new THREE.MeshStandardMaterial({ color: "#06121f", roughness: 0.3 }),
-    gold: new THREE.MeshStandardMaterial({ color: "#e9b020", roughness: 0.35, metalness: 0.55 }),
+    gold: new THREE.MeshStandardMaterial({ color: "#6366f1", roughness: 0.35, metalness: 0.55 }),
     glow: new THREE.MeshStandardMaterial({ color: "#0a1c33", emissive: "#4a86e0", emissiveIntensity: 1.6 }),
     holo: new THREE.MeshBasicMaterial({ color: "#8fc7ff", transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }),
     jet: new THREE.MeshBasicMaterial({ color: "#4a86e0", transparent: true, opacity: 0.35, depthWrite: false }),

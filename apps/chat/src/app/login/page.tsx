@@ -1,5 +1,6 @@
 "use client";
 import { APP } from "@/config/app";
+import BrandMark from "@/components/BrandMark";
 
 import { useState } from "react";
 
@@ -34,7 +35,7 @@ export default function LoginPage() {
   return (
     <main className="login">
       <form className="login-card" onSubmit={submit}>
-        <span className="brand-mark brand-mark-lg" aria-hidden><i /><i /><i /></span>
+        <BrandMark large />
         <h1>{APP.name}</h1>
         <p className="muted">{APP.tagline}</p>
         <label htmlFor="password">Password</label>

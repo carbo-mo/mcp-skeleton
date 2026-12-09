@@ -40,7 +40,7 @@ class Guard extends Component<{ onFail: () => void; children: ReactNode }, { fai
 /** What the robot carries between stations: it follows the kind of step. */
 function CargoMesh({ cargo }: { cargo: Cargo }) {
   if (cargo === "none") return null;
-  const color = cargo === "card" ? "#e9b020" : cargo === "crate" ? "#1f5fbf" : cargo === "stamp" ? "#d9381e" : cargo === "chart" ? "#7fa8dc" : "#eaf1f8";
+  const color = cargo === "card" ? "#6366f1" : cargo === "crate" ? "#4f46e5" : cargo === "stamp" ? "#d9381e" : cargo === "chart" ? "#7fa8dc" : "#eaf1f8";
   const size: [number, number, number] = cargo === "card" || cargo === "letter" ? [0.4, 0.5, 0.04] : cargo === "chart" ? [0.5, 0.36, 0.05] : [0.36, 0.36, 0.36];
   return <mesh position={[0.75, -0.35, 0.55]} rotation={[0, -0.3, 0]}><boxGeometry args={size} /><meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.2} /></mesh>;
 }

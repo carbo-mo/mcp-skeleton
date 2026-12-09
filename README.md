@@ -244,20 +244,26 @@ searches Qdrant with dense + BM25 + exact codes fused by RRF; and reranks.
 
 ## Chat app
 
-`apps/chat` is a Next.js app: shared-password sign-in, streaming answers from a model on Azure AI Foundry (OpenAI
+`apps/chat` is a Next.js app: optional shared-password sign-in, streaming answers from a model on Azure AI Foundry (OpenAI
 Responses API) that calls the MCP server's tools, cards and tables for tool results, charts, Confirm cards for writes,
 file attachments, document search with citations, saved conversations (SQLite) and a step-by-step trace of how each
 answer was made (flat view and an optional 3D view).
 
 ```bash
-cp apps/chat/.env.example apps/chat/.env.local   # FOUNDRY_*, APP_PASSWORD, SESSION_SECRET, MCP_URL, WRITE_KEY
+cp apps/chat/.env.example apps/chat/.env.local   # FOUNDRY_*, MCP_URL, WRITE_KEY (APP_PASSWORD optional locally)
 npm run build
 npm run start:example:http                       # MCP server on 127.0.0.1:8001/mcp
 npm run build:chat && npm run start:chat         # chat on 127.0.0.1:3001
 ```
 
 Everything project-specific (assistant name, product description, domain rules for the prompt, welcome questions,
-tool labels, custom result cards) lives in **`apps/chat/src/config/app.ts`**. Details: [apps/chat/README.md](apps/chat/README.md).
+tool labels, custom result cards) lives in **`apps/chat/src/config/app.ts`**. The look is neutral: re-brand by changing
+the colour and font variables at the top of `apps/chat/src/app/globals.css` and the logo in
+`apps/chat/src/components/BrandMark.tsx`.
+
+Sign-in: with no `APP_PASSWORD` the chat opens straight away, but only for a browser on the same machine (bound to
+`127.0.0.1`; requests via a proxy or tunnel, and changes posted from other websites, are refused). Set `APP_PASSWORD` and
+`SESSION_SECRET` before anyone else can reach it, including through a tunnel (the App Service start script requires them). Details: [apps/chat/README.md](apps/chat/README.md).
 
 ## Using the server from other MCP clients
 

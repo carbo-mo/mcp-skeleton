@@ -1,19 +1,20 @@
 // One walk through the simulation in a real browser. Uses no model and no API data.
 // Run: npm i --no-save playwright-core, then
-//   CHAT_URL=http://127.0.0.1:3003 APP_PASSWORD=... CHROME=/path/to/chrome node apps/chat/smoke/smoke.mjs
+//   CHAT_URL=http://127.0.0.1:3001 [APP_PASSWORD=... if sign-in is on] CHROME=/path/to/chrome node apps/chat/smoke/smoke.mjs
 import assert from "node:assert/strict";
 
 const { chromium } = await import(process.env.PLAYWRIGHT ?? "playwright-core");
 const { CHAT_URL = "http://127.0.0.1:3001", APP_PASSWORD, CHROME } = process.env;
-assert(APP_PASSWORD, "Set APP_PASSWORD");
 const browser = await chromium.launch({ executablePath: CHROME, args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
 try {
   const page = await (await browser.newContext({ reducedMotion: "reduce" })).newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.name));
-  await page.goto(`${CHAT_URL}/login`);
-  await page.fill("#password", APP_PASSWORD);
-  await page.click("button[type=submit]");
+  if (APP_PASSWORD) {
+    await page.goto(`${CHAT_URL}/login`);
+    await page.fill("#password", APP_PASSWORD);
+    await page.click("button[type=submit]");
+  } else await page.goto(CHAT_URL);
   await page.waitForSelector(".welcome");
   assert.equal(await page.getAttribute(".sound", "aria-pressed"), "false", "sound starts off");
   await page.goto(`${CHAT_URL}/?demo=day`);

@@ -21,6 +21,7 @@ follow `.claude/commands/connect-api.md` (whole API) or `.claude/commands/new-to
 | Setting | `servers/example/src/config.ts` + `bootstrap.ts` + `.env.example` |
 | Auth scheme | `packages/core/src/auth/token-provider.ts` + `tokenProvider()` in `bootstrap.ts` |
 | Chat wording, starters, tool labels, custom cards | `apps/chat/src/config/app.ts` |
+| Chat colours, fonts, logo | variables at the top of `apps/chat/src/app/globals.css`, `components/BrandMark.tsx` |
 | Tool docs | `servers/example/docs/{tool-catalogue,api-mapping,endpoint-guide}.md` |
 
 ## Conventions (keep them)
@@ -51,6 +52,7 @@ follow `.claude/commands/connect-api.md` (whole API) or `.claude/commands/new-to
 - Upstream docs live in `servers/*/docs/upstream/` (git-ignored): never commit them.
 
 ## Chat app
+- Sign-in is on only when `APP_PASSWORD` is set; without it `proxy.ts` serves localhost requests only. Never weaken that.
 - Trace: each answer records spans (`apps/chat/src/lib/trace/`) incl. each upstream request from `_meta["mcp/trace"]`
   (the model never sees it). Only allow-listed values reach the browser (`lib/trace/allow.ts`, deny by default);
   endpoints are templates. Details: `apps/chat/src/experience/README.md`.

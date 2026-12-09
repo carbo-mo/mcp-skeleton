@@ -12,9 +12,9 @@ import { DECK, DECK_Y, LOOP, STATION_POS, alongArc, arcOf, couriers, doorsOf, li
 import { stopsOf } from "./tour";
 import type { TourView } from "../scene/Experience";
 
-const LIGHT: Record<Light, string> = { idle: "#8fa6bd", busy: "#e9b020", done: "#3f86ea", error: "#d9381e" };
-const NAVY = "#0e2a47";
-const GOLD = "#e9b020";
+const LIGHT: Record<Light, string> = { idle: "#8fa6bd", busy: "#6366f1", done: "#3f86ea", error: "#d9381e" };
+const NAVY = "#27272a";
+const GOLD = "#6366f1";
 const STONE = "#c9d6e2";
 
 /** A name plaque on the deck in front of the station, so the two rows never hide each other's names. */
@@ -84,7 +84,7 @@ const SHAPES: Record<StationId, { h: number; body: ReactNode }> = {
     ),
   },
   warehouse: { h: 0.85, body: <>{box(1.2, 0.7, 0.6, "#5f83ad")}<mesh position={[0, 0.78, 0]} rotation={[0, 0, Math.PI / 4]} scale={[1, 1, 1]}><boxGeometry args={[0.12, 0.12, 0.62]} /><meshStandardMaterial color={NAVY} /></mesh></> },
-  office: { h: 0.7, body: <>{box(0.7, 0.55, 0.5, "#eaf1f8")}{[0, 1, 2].map((i) => box(0.1, 0.12 + i * 0.1, 0.1, ["#7fa8dc", "#1f5fbf", GOLD][i]!, [-0.18 + i * 0.18, 0.55 + (0.12 + i * 0.1) / 2, 0]))}</> },
+  office: { h: 0.7, body: <>{box(0.7, 0.55, 0.5, "#eaf1f8")}{[0, 1, 2].map((i) => box(0.1, 0.12 + i * 0.1, 0.1, ["#7fa8dc", "#4f46e5", GOLD][i]!, [-0.18 + i * 0.18, 0.55 + (0.12 + i * 0.1) / 2, 0]))}</> },
   desk: { h: 0.6, body: <>{box(0.7, 0.4, 0.4, "#8c6b4a")}{box(0.16, 0.14, 0.16, "#d9381e", [0.18, 0.47, 0])}</> },
   pier: {
     h: 0.6,
@@ -145,7 +145,7 @@ function Path({ from, to, color, width }: { from: StationId; to: StationId; colo
   return <mesh geometry={geo}><meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.35} roughness={0.5} /></mesh>;
 }
 
-const TRAIL = "#1f5fbf";
+const TRAIL = "#4f46e5";
 const MAX_LEGS = 40;
 
 /** The number of a leg, on a round stone at the top of its arc: always faces the camera. */
@@ -224,7 +224,7 @@ function Shelves() {
       o.scale.set(1, 0.8 + ((i * 7) % 5) * 0.08, 1);
       o.updateMatrix();
       m.setMatrixAt(i, o.matrix);
-      m.setColorAt(i, c.set(["#1f5fbf", "#7fa8dc", GOLD, "#123d7c"][(i * 5) % 4]!));
+      m.setColorAt(i, c.set(["#4f46e5", "#7fa8dc", GOLD, "#123d7c"][(i * 5) % 4]!));
     }
     m.instanceMatrix.needsUpdate = true;
     if (m.instanceColor) m.instanceColor.needsUpdate = true;

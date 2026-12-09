@@ -13,9 +13,9 @@ function Card({ p, i, n, still, ended }: { p: Passage; i: number; n: number; sti
   const mat = useRef<THREE.MeshBasicMaterial>(null);
   const texture = useMemo(() => {
     const { c: c, x: x } = canvas2d(96, 128);
-    x.fillStyle = p.used ? "#e9b020" : "#d7e6f8";
+    x.fillStyle = p.used ? "#6366f1" : "#d7e6f8";
     x.fillRect(0, 0, 96, 128);
-    x.fillStyle = "#0e2a47";
+    x.fillStyle = "#27272a";
     x.font = "bold 38px sans-serif";
     x.textAlign = "center";
     x.fillText(p.id, 48, 52);

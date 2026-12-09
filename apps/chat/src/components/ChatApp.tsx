@@ -34,6 +34,7 @@ import { activityLabel, LiveContext, ToolResult } from "./ToolCard";
 import Skeleton from "./Skeleton";
 import WelcomeScreen, { JOBS } from "./WelcomeScreen";
 import { APP } from "@/config/app";
+import BrandMark from "@/components/BrandMark";
 import { groupChats } from "@/lib/chat-groups";
 
 function goToLogin() {
@@ -144,7 +145,7 @@ function HowLine({ spans, simulated, open, setOpen, focus, at }: { spans: TraceS
   );
 }
 
-export default function ChatApp({ banner }: { banner: string }) {
+export default function ChatApp({ banner, signIn = true }: { banner: string; signIn?: boolean }) {
   const [conversations, setConversations] = useState<ConversationSummary[]>([]);
   const [activeId, setActiveId] = useState<string | undefined>();
   const [messages, setMessages] = useState<UiMessage[]>([]);
@@ -529,7 +530,7 @@ export default function ChatApp({ banner }: { banner: string }) {
       <a className="skip" href="#message" onClick={(e) => { e.preventDefault(); inputRef.current?.focus(); }}>Skip to the message box</a>
       <aside className="sidebar" aria-label="Chats">
         <div className="brand">
-          <span className="brand-mark" aria-hidden><i /><i /><i /></span>
+          <BrandMark />
           <div>
             <div className="brand-name">{APP.name}</div>
             <div className="brand-sub">{APP.tagline}</div>
@@ -576,9 +577,11 @@ export default function ChatApp({ banner }: { banner: string }) {
         >
           Documentation
         </button>
-        <button className="btn btn-ghost sign-out" onClick={() => void signOut()}>
-          Sign out
-        </button>
+        {signIn && (
+          <button className="btn btn-ghost sign-out" onClick={() => void signOut()}>
+            Sign out
+          </button>
+        )}
       </aside>
       <div className="scrim" onClick={() => setSidebarOpen(false)} />
       <CommandPalette open={paletteOpen} onClose={closePalette} commands={commands} />

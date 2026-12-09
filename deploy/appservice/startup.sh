@@ -2,6 +2,11 @@
 # App Service (Linux, Node 22) startup: the example MCP server on loopback, then the chat app on $PORT.
 # Settings come from App Service app settings, not from .env files.
 cd /home/site/wwwroot || exit 1
+# The chat is public here: never start it without sign-in (APP_PASSWORD 8+ and SESSION_SECRET 32+ characters).
+if [ "${#APP_PASSWORD}" -lt 8 ] || [ "${#SESSION_SECRET}" -lt 32 ]; then
+  echo "Set APP_PASSWORD (8+ chars) and SESSION_SECRET (32+ chars) in App Service settings; not starting without sign-in" >&2
+  exit 1
+fi
 mkdir -p /home/data
 
 # Document search (RAG_BACKEND=qdrant): Qdrant on loopback with an API key. Its data lives on local disk, because
