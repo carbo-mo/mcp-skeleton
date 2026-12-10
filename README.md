@@ -13,7 +13,7 @@ users and posts) and a built-in mock, so everything runs before you write a line
 ## Contents
 
 - [Quick start](#quick-start)
-- [Customise it with Claude Code](#customise-it-with-claude-code)
+- [Customise it with Claude Code or GitHub Copilot](#customise-it-with-claude-code-or-github-copilot)
 - [Architecture](#architecture)
 - [Project layout](#project-layout)
 - [Configuration](#configuration)
@@ -51,21 +51,28 @@ npm run start:example:http      # Streamable HTTP on 127.0.0.1:8001/mcp
 
 Every start script reads the root `.env` when it exists. Paths in settings are absolute or relative to the repo root.
 
-## Customise it with Claude Code
+## Customise it with Claude Code or GitHub Copilot
 
-Open the repo in Claude Code and run:
+**[`docs/INTEGRATION_GUIDE.md`](docs/INTEGRATION_GUIDE.md)** is the standard instruction document for connecting this
+skeleton to an application. Your AI assistant reads the application's code (and its OpenAPI/Postman docs if any),
+inventories every endpoint, proposes a tool catalogue for your approval, implements and tests the tools with this
+skeleton's patterns, sets up authentication from environment variables and, optionally, document search on Qdrant. It
+reports what it covered and every endpoint it left out, with the reason.
 
-```
-/connect-api Our billing system. Invoices, customers and payments. OpenAPI spec: ~/specs/billing.json, auth is Entra client credentials.
-```
+**Quickest start:** put your application next to this repository in one folder and open that parent folder in your editor, fill in
+[`docs/MCP_BUILD_PROMPT.md`](docs/MCP_BUILD_PROMPT.md), attach it and the guide to a new agent-mode chat (Claude Code or
+Copilot) and send "Follow the attached prompt." Or use the commands:
 
-Claude reads `CLAUDE.md` (the conventions) and the command's playbook (`.claude/commands/connect-api.md`):
-it studies your API, proposes a tool list for you to approve, then writes the client, tools, schemas, tests and docs,
-and updates the chat app's wording. To add one tool later: `/new-tool <what it should answer> <endpoint>`.
+| | Claude Code | GitHub Copilot (VS Code, agent mode) |
+|---|---|---|
+| Open both codebases | `claude --add-dir ../my-app` | File › Add Folder to Workspace |
+| Run the guide | `/connect-api ../my-app — <one line about the app>` | `/connect-api ../my-app — <one line about the app>` (or attach `#file:docs/INTEGRATION_GUIDE.md`) |
+| Add one tool later | `/new-tool <what it answers> <endpoint>` | `/new-tool <what it answers> <endpoint>` |
+| Conventions it follows | `CLAUDE.md` → `AGENTS.md` | `AGENTS.md` |
+| Command files | `.claude/commands/` | `.github/prompts/` |
 
-Good input for Claude: what the app does and who uses it, the API docs or OpenAPI spec, how records are
-identified, the questions people will ask, which fields must never be returned, and which changes (if any)
-an assistant may prepare.
+Good input: what the app does and who uses it, a test base URL and credentials (in `.env`, never in the chat), where its
+API docs are, the questions people will ask, which data must never be returned, and which changes an assistant may prepare.
 
 ## Architecture
 
@@ -82,7 +89,7 @@ an assistant may prepare.
  Your API (system of record)
 ```
 
-Design rules (enforced by tests and `CLAUDE.md`):
+Design rules (enforced by tests and `AGENTS.md`):
 
 - **Tools depend on an interface**, never on HTTP. `API_CLIENT=mock` runs everything offline; tests use the mock.
 - **Outputs are allow-listed** by explicit mappers in `src/schemas/`. Upstream free text passes through `safeText()`
@@ -122,7 +129,11 @@ servers/example/      @mcp-skeleton/example: THE PART YOU REPLACE
   tests/                   unit (per tool) + integration (catalogue, search_docs)
 apps/chat/            @mcp-skeleton/chat: optional Next.js chat app (see apps/chat/README.md)
 deploy/               Azure App Service (zip, no Docker) and Qdrant config
-.claude/commands/     /connect-api and /new-tool playbooks for Claude Code
+docs/INTEGRATION_GUIDE.md   how an AI assistant connects this skeleton to an application (Claude Code and Copilot)
+docs/MCP_BUILD_PROMPT.md    fill-in prompt to attach with the guide
+AGENTS.md, CLAUDE.md  conventions for AI assistants (CLAUDE.md imports AGENTS.md)
+.claude/commands/     /connect-api and /new-tool for Claude Code
+.github/prompts/      /connect-api and /new-tool for GitHub Copilot
 ```
 
 ## Configuration

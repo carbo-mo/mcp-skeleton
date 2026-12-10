@@ -5,9 +5,10 @@ argument-hint: <what the tool should answer or do, and the upstream endpoint(s)>
 
 Add an MCP tool: $ARGUMENTS
 
-Follow CLAUDE.md. Steps:
-1. Pick the closest template: `src/tools/get-user.ts` (one record), `list-posts.ts` (paged list) or
-   `update-post.ts` (a change: a prepare_* / apply_* pair, only when writes are on).
+Follow AGENTS.md (conventions) and Phase 3 of docs/INTEGRATION_GUIDE.md (tool design). Steps:
+1. Copy the closest existing tool of the same kind in `src/tools/` (one record / paged list / a prepare_* + apply_*
+   pair, registered only when writes are on). If the skeleton's originals were removed, they are `get-user.ts`,
+   `list-posts.ts` and `update-post.ts` in git history (`git log --diff-filter=D --name-only -- '*/src/tools/*'`).
 2. Add the client method to the interface in `src/clients/<api>/types.ts`, then to `http.ts`, `mock.ts`
    (sample data) and its endpoint template in `traced.ts`.
 3. Add input validators to `src/schemas/common.ts` if shared, and an output shape + explicit allow-list
